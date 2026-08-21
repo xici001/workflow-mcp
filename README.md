@@ -10,14 +10,20 @@
 |------|------|
 | `list_templates` | 列出仓库内所有可用模板（版本 / 描述 / 是否可执行） |
 | `get_template_info` | 查看模板的输入/输出 JSON Schema 与处理流水线（DAG）概要 |
-| `run_template` | 执行模板：传入符合输入契约的 JSON，返回结构化数据 + 报告文本 |
+| `run_template` | 同步执行模板：JSON 进，结构化数据 + 报告出 |
+| `run_template_async` | **异步执行**（推荐）：立即返回 task_id，后台执行 |
+| `get_task_status` | 轮询异步任务状态（running / done / error） |
 
 示例会话：
 ```
 1. list_templates                    → 发现 financial-report-analysis
 2. get_template_info(模板id)          → 拿到输入契约（需要 company_name / report_path / report_type）
-3. run_template(模板id, input_json)   → 财报 PDF 进，结构化指标 + 风险信号 + 报告出
+3. run_template_async(模板id, json)   → {task_id, status: running}
+4. get_task_status(task_id)           → 轮询至 done，返回指标 + 风险信号 + 报告
 ```
+
+> 为什么需要异步版：WorkBuddy / Claude Desktop 等客户端对单次工具调用有请求超时限制，
+> 而模板真实执行（多次 LLM 调用）通常需要 1-2 分钟，同步调用会超时。异步版规避了该限制。
 
 ## 架构
 
