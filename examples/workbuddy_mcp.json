@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "workflow-mcp": {
+      "command": "C:\\Users\\33033\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+      "args": ["-m", "workflow_mcp.server"],
+      "cwd": "E:\\NEMB\\workflow-mcp"
+    }
+  }
+}

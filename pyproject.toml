@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workflow-mcp"
+version = "0.1.0"
+description = "把 workflow-templates 的 AI 工作流模板暴露为 MCP 工具：列出模板、查看契约、执行模板"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["fastmcp>=3.0"]
+
+[project.scripts]
+workflow-mcp = "workflow_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["workflow_mcp*"]
