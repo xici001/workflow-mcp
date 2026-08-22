@@ -4,6 +4,12 @@
 
 > 数字管道的建筑师 · 第四块积木：让所有管道"即插即用"
 
+## 效果预览
+
+3D 工厂渲染（[factory-twin-viz](https://github.com/xici001/factory-twin-viz) 实时消费数字孪生数据）：
+
+![3D Factory Twin](https://raw.githubusercontent.com/xici001/factory-twin-viz/main/docs/screenshot.png)
+
 ## 它能做什么
 
 | 工具 | 说明 |
